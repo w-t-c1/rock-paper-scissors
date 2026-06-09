@@ -19,10 +19,10 @@ function getComputerChoice() {
 // prompt user for input
 // return user's input
 
-function getHumanChoice() {
-    let choice = prompt("Input choice (Rock, Paper or Scissors): ");
-    return choice;
-}
+// function getHumanChoice() {
+//     let choice = prompt("Input choice (Rock, Paper or Scissors): ");
+//     return choice;
+// }
 
 
 //play round
@@ -30,8 +30,8 @@ function playRound(humanChoice, computerChoice) {
 
     // make human choice case insensitive (set to lower case using string method)
     humanChoice = humanChoice.toLowerCase();
-    console.log(humanChoice);
-    console.log(computerChoice);
+    // console.log(humanChoice);
+    // console.log(computerChoice);
     // determine winner
     let finalResult = result(humanChoice, computerChoice);
 
@@ -85,30 +85,54 @@ function playGame() {
     let humanScore = 0;
     let computerScore = 0;
     noOfRounds = 5;
-
-    // loop through number of round required
-    for (let i = 0; i < noOfRounds; i++) {
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-        let outcome = playRound(humanSelection, computerSelection);
-        // increment score based on winner
+    let i = 0;
+    const optionsBtns = document.querySelectorAll("button");
+    console.log(optionsBtns)
+    optionsBtns.forEach((button) => {
+    button.addEventListener("click", () => {
+    let computerSelection = getComputerChoice();
+    console.log(computerSelection);
+    let outcome = playRound(button.id, computerSelection);
         if (outcome == "human win") {
-            humanScore++;
-        } else if (outcome == "computer win") {
-            computerScore++;
-        }
-        console.log(humanScore, computerScore);
+        humanScore++;
+    } else if (outcome == "computer win") {
+        computerScore++;
     }
-    
-    // log final game result based on scores
-    if (humanScore > computerScore) {
-        console.log("Congratulations, you win %d rounds to %d", humanScore, computerScore);
-    } else if (computerScore > humanScore) {
-        console.log("Schade, computer wins %d rounds to %d", computerScore, humanScore);
-    } else {
-        console.log("Game was drawn, %d rounds each", humanScore);
-    }
+    console.log(humanScore, computerScore);  
+    i++;
+    console.log(i);    
+    });    
+    });
 }
+
+        
+      
+
 
 playGame();
 
+
+
+
+// loop through number of round required
+    // for (let i = 0; i < noOfRounds; i++) {
+    //     let humanSelection = getHumanChoice();
+    //     let computerSelection = getComputerChoice();
+    //     let outcome = playRound(humanSelection, computerSelection);
+    //     // increment score based on winner
+    //     if (outcome == "human win") {
+    //         humanScore++;
+    //     } else if (outcome == "computer win") {
+    //         computerScore++;
+    //     }
+    //     console.log(humanScore, computerScore);
+    // }
+    
+    // // log final game result based on scores
+    // if (humanScore > computerScore) {
+    //     console.log("Congratulations, you win %d rounds to %d", humanScore, computerScore);
+    // } else if (computerScore > humanScore) {
+    //     console.log("Schade, computer wins %d rounds to %d", computerScore, humanScore);
+    // } else {
+    //     console.log("Game was drawn, %d rounds each", humanScore);
+    // }
