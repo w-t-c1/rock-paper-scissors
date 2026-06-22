@@ -34,17 +34,17 @@ function playRound(humanChoice, computerChoice) {
     // console.log(computerChoice);
     // determine winner
     let finalResult = result(humanChoice, computerChoice);
-
+    divOutcome = document.querySelector("#game-outcome");
     // return winner and reason to the console
     if (finalResult == "draw") {
-        console.log("Game drawn, both players chose %s", capitalise(humanChoice));
+        divOutcome.textContent = `Game drawn, both players chose ${capitalise(humanChoice)}`;
     }  else if (finalResult == "human win") {
-        console.log("You win! %s beats %s", capitalise(humanChoice), capitalise(computerChoice));
+        divOutcome.textContent = `You win! ${capitalise(humanChoice)} beats ${capitalise(computerChoice)}`;
         
     } else {
-        console.log("You lose :( %s loses to %s",  capitalise(humanChoice), capitalise(computerChoice));
+        divOutcome.textContent = `You lose :( ${capitalise(humanChoice)} loses to ${capitalise(computerChoice)}`;
     }
-    return finalResult; 
+    return finalResult;
 }
 
 // function to determine winner
@@ -98,9 +98,24 @@ function playGame() {
     } else if (outcome == "computer win") {
         computerScore++;
     }
-    console.log(humanScore, computerScore);  
+    divScore = document.querySelector("#score");
+    divScore.textContent = `Round ${i + 1}------ You ${humanScore} : ${computerScore} Computer`;
+    (humanScore, computerScore);  
     i++;
-    console.log(i);    
+    if(i == noOfRounds) {
+        if (humanScore > computerScore) {
+            divScore.textContent = `Congratulations, you win ${humanScore} points to ${computerScore}`;
+        } else if (computerScore > humanScore) {
+            divScore.textContent = `Schade, computer wins ${computerScore} points to ${humanScore}`;
+        } else {
+             divScore.textContent = `Game was drawn, ${humanScore} points each`;
+        }
+        document.querySelector("#game-outcome").textContent ="";
+        humanScore = 0;
+        computerScore = 0;
+        i = 0;
+        return;
+    }    
     });    
     });
 }
